@@ -1,0 +1,14 @@
+[Unit]
+Description=MBG Coin public explorer node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/mbgcoin-baseline-20260710/build-final-block1/src/mbgcoind --data-dir=/opt/mbg-testnet/node1-block1 --p2p-bind-ip=127.0.0.1 --p2p-bind-port=52680 --rpc-bind-ip=127.0.0.1 --rpc-bind-port=52681 --allow-local-ip --fixed-difficulty --no-console --restricted-rpc --enable-blockchain-indexes --log-level=2
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

@@ -200,7 +200,7 @@ function getNodes() {
 		if (window.location.protocol == 'https:') {	
 			var pattern = /^((https):\/\/)/;
 			if(!pattern.test(url)) {
-				purl = 'https://api.qwertycoin.org/index.php?mode=get&url=' + url;
+				purl = apiProxy ? apiProxy + encodeURIComponent(url) : url;
 			} else {
 				purl = url;
 			}
@@ -260,7 +260,7 @@ setInterval(function() {
 		if (window.location.protocol == 'https:') {	
 			var pattern = /^((https):\/\/)/;
 			if(!pattern.test(url)) {
-				purl = 'https://api.qwertycoin.org/index.php?mode=get&url=' + url;
+				purl = apiProxy ? apiProxy + encodeURIComponent(url) : url;
 			} else {
 				purl = url;
 			}

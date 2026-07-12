@@ -1,6 +1,35 @@
-@import url(//fonts.googleapis.com/css?family=Roboto+Condensed:400,700);
-@import url(//fonts.googleapis.com/css?family=Roboto:400,300,500);
 @import url("bootstrap.min.css");
+
+:root {
+  --mbg-forest: #123b2a;
+  --mbg-forest-light: #1f6548;
+  --mbg-gold: #e2a72e;
+  --mbg-cream: #fff8e8;
+}
+
+.navbar-default {
+  background: linear-gradient(100deg, var(--mbg-forest), var(--mbg-forest-light));
+  border: 0;
+  box-shadow: 0 4px 18px rgba(18, 59, 42, 0.2);
+}
+
+.navbar-default .navbar-brand,
+.navbar-default .navbar-nav > li > a {
+  color: #fff;
+}
+
+.navbar-default .navbar-brand:hover,
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > .active > a {
+  color: var(--mbg-cream);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-brand img {
+  display: inline-block;
+  margin-top: -4px;
+  vertical-align: middle;
+}
 
 #coinName{
     text-transform: capitalize;
@@ -220,7 +249,7 @@ code {
 .table > tbody > tr > td {
   border-top-color: #c9e0e9;  
   vertical-align: middle;
-  font-family: 'Inconsolata', monospace;
+  font-family: Consolas, 'Courier New', monospace;
   font-size: 1em;
   text-align: center;
   padding: 8px 2px;

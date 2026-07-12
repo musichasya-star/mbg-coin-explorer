@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">MBG Coin</title>
+  <defs>
+    <linearGradient id="coin" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f6c453"/>
+      <stop offset="1" stop-color="#d99718"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="29" fill="#123b2a"/>
+  <circle cx="32" cy="32" r="24" fill="url(#coin)" stroke="#fff4cc" stroke-width="2"/>
+  <path d="M17 43V21h7l8 11 8-11h7v22h-7V31l-8 10-8-10v12z" fill="#123b2a"/>
+</svg>

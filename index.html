@@ -3,23 +3,22 @@
 <head lang="en">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1">
-	<link rel="shortcut icon" href="https://cdn.qwertycoin.org/images/icons/favicons/fav_explorer.png">
-    <link rel="icon" type="image/icon" href="https://cdn.qwertycoin.org/images/icons/favicons/fav_explorer.png" >
-    <title>Qwertycoin | Block Explorer - [QWC]</title>
+	<link rel="shortcut icon" href="assets/mbg-coin-logo.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/mbg-coin-logo.svg">
+    <title>MBG Coin | Block Explorer - [MBG]</title>
     <meta property="og:locale" content="en_US" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Qwertycoin | Block Explorer - [QWC]" />
-    <meta property="og:description" content="Qwertycoin QWC is a secure and anonymous cryptocurrency, built with a focus on privacy. Qwertycoin provides instant worldwide privacy protected transactions and untraceable encrypted messaging transfers." />
-    <meta property="og:url" content="https://explorer.qwertycoin.org/" />
-    <meta property="og:site_name" content="Qwertycoin Explorer" />
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery-timeago/1.4.0/jquery.timeago.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery-sparklines/2.1.2/jquery.sparkline.min.js"></script>
-    <link href="https://explorer.qwertycoin.org/css/themes/white/style.css" rel="stylesheet" id="theme_link">
-    <script src="//netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js"></script>
-    <link href="//fonts.googleapis.com/css?family=Inconsolata" rel="stylesheet" type="text/css">
-    <script src="https://explorer.qwertycoin.org/config.js"></script>
+    <meta property="og:title" content="MBG Coin | Block Explorer - [MBG]" />
+    <meta property="og:description" content="Explore MBG Coin blocks, transactions, network statistics, and mining activity." />
+    <meta property="og:url" content="https://explorer.mbgcoin.my.id/" />
+    <meta property="og:site_name" content="MBG Coin Explorer" />
+    <script src="js/vendor/jquery-2.1.1.min.js"></script>
+    <script src="js/vendor/jquery.timeago-1.4.0.min.js"></script>
+    <script src="js/vendor/jquery.sparkline-2.1.2.min.js"></script>
+    <link href="css/themes/white/style.css" rel="stylesheet" id="theme_link">
+    <script src="js/vendor/bootstrap-3.1.1.min.js"></script>
+    <link rel="stylesheet" href="css/vendor/fontawesome-5.8.1.min.css">
+    <script src="config.js"></script>
 	<style>
 	
 	.container {
@@ -28,7 +27,6 @@
 	}
 	
 	</style>
-	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
 </head>
 <body>
 <script>
@@ -54,6 +52,22 @@
 	var style_domain = window.location.hostname;
 	
 	$(function(){
+		function configureOptionalLink(id, url) {
+			var link = document.getElementById(id);
+			if (!link) return;
+			if (url) link.href = url;
+			else link.parentNode.style.display = 'none';
+		}
+
+		configureOptionalLink('official_api_link', serviceUrls.api);
+		configureOptionalLink('official_website_link', serviceUrls.website);
+		configureOptionalLink('official_pool_link', serviceUrls.miningPool);
+		configureOptionalLink('desktop_wallet_link', serviceUrls.downloads);
+		configureOptionalLink('classic_wallet_link', serviceUrls.downloads);
+		configureOptionalLink('web_wallet_link', serviceUrls.webWallet);
+		configureOptionalLink('nodes_link', serviceUrls.nodes);
+		configureOptionalLink('blockchain_download_link', serviceUrls.blockchainDownload);
+
 		$('.theme-switch[rel="/css/themes/white/style.css"]').hide();
 		set_style_from_cookie();
 		
@@ -332,7 +346,7 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
-            <a class="navbar-brand" href="/"><strong><img src="favicon.ico" width="20px" height="20px"/> &nbsp;Qwertycoin</strong></a>
+            <a class="navbar-brand" href="/"><strong><img src="assets/mbg-coin-logo.svg" width="24" height="24" alt="MBG Coin"/> &nbsp;MBG Coin</strong></a>
 			<div id="stats_updated"><i class="fa fa-bolt"></i></div>
         </div>
 		
@@ -379,7 +393,7 @@
 						<li><a class="hot_link menu" data-page="paper_wallet.html" href="#paperwallet">
 							Paper Wallet
 						</a></li>
-						<li><a class="hot_link menu" target="_blank" href="https://api.qwertycoin.org">
+						<li><a class="hot_link menu" id="official_api_link" target="_blank" href="#">
 							API
 						</a></li>
 					</ul>
@@ -552,7 +566,7 @@ function qwcAddressSearchAlert() {
 		'data-dismiss="alert" aria-hidden="true">' + 
 		'&times;' + 
 		'</button>' + 
-		'It looks like you want to check the balance of this address or look up its history. Well, in Qwertycoin this is impossible.' + 
+		'It looks like you want to check the balance of this address or look up its history. In MBG Coin this is intentionally impossible.' +
 		'</div>');
 }
 
@@ -589,32 +603,26 @@ $('#txt_search').keyup(function(e){
 			<div class="col-lg-4 col-md-4 col-sm-6">
 				<p>
                     <small>
-                        &copy; 2021 <strong>Qwertycoin</strong>.org
+                        &copy; 2026 <strong>MBG Coin</strong>
                     </small>
                 </p>
                 
                 <ul>
-                    <li><a href="https://qwertycoin.org/">Our Website (qwertycoin.org)</a></li>
-                    <li><a href="https://pool.qwertycoin.org/">Our Mining Pool</a></li>
-                    <li><a href="https://qwertycoin.org/downloads">Download Desktop Wallet</a></li>
-                    <li><a href="https://qwertycoin.org/downloads">Download Classic Wallet</a></li>
-                    <li><a href="https://myqwertycoin.com/"><strong>Use Qwertycoin Web Wallet</strong></a></li>
-                    <li><a href="https://explorer.qwertycoin.org/#paperwallet">Create Paperwallet</a></li>
-                    <li><a href="https://nodes.qwertycoin.org/">See Qwertycoin Nodes</a></li>
-                    <li><a href="https://blockchain.qwertycoin.org/">Download Blockchain</a></li>
+                    <li><a id="official_website_link" href="#">Official MBG Coin Website</a></li>
+                    <li><a id="official_pool_link" href="#">Official Mining Pool</a></li>
+                    <li><a id="desktop_wallet_link" href="#">Download Desktop Wallet</a></li>
+                    <li><a id="classic_wallet_link" href="#">Download Classic Wallet</a></li>
+                    <li><a id="web_wallet_link" href="#"><strong>Use MBG Coin Web Wallet</strong></a></li>
+                    <li><a href="#paperwallet">Create Paper Wallet</a></li>
+                    <li><a id="nodes_link" href="#">See MBG Coin Nodes</a></li>
+                    <li><a id="blockchain_download_link" href="#">Download Blockchain</a></li>
                 </ul>
 				
 			</div>
 			<div class="col-lg-4 col-md-4 col-sm-6">
 				<p>
 					<small>
-					<!-- This copyright should be left intact -->
-					
-					Powered by <a target="_blank" href="https://github.com/qwertycoin-org/explorer-qwertycoin-org.github.io"><i class="fa fa-github"></i> Qwertycoin Blockchain Explorer</a> 
-					v. 1.4.2.<br />
-					<span class="text-muted">Based on <a href="https://github.com/Karbovanets/Karbowanec-Blockchain-Explorer" target="_blank"><strong>Karbowanec Blockchain Explorer</strong></a> v. 1.1.5.<br /></span>
-					<span class="text-muted">Partially based on <strong>cryptonote-universal-pool</strong><br />
-					open sourced under the <a href="https://www.gnu.org/licenses/gpl-2.0.html">GPL</a></span>
+					Powered by MBG Coin Blockchain Explorer v. 1.4
 					</small>
 				</p>
 			</div>
@@ -659,15 +667,5 @@ $('#txt_search').keyup(function(e){
 					
 			});});
 	</script>
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-168051001-5"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-168051001-5');
-</script>
-
 </body>
 </html>

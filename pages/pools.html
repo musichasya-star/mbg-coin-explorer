@@ -96,7 +96,7 @@
 								</ul>
 							</div>
 							<span class="input-group-addon">=</span>
-							<span class="input-group-addon" id="calcHashResultsHolder"><span id="calcHashAmount"></span> <span id="calcHashSymbol"></span> QWC / day</span>
+							<span class="input-group-addon" id="calcHashResultsHolder"><span id="calcHashAmount"></span> <span id="calcHashSymbol"></span> MBG / day</span>
 						</div>
 					</div>
 				</div>
@@ -189,7 +189,7 @@ var poolsRefreshed = 0;
 				if (window.location.protocol == 'https:') {	
 					var pattern = /^((https):\/\/)/;
 					if(!pattern.test(url)) {
-						url = 'https://api.qwertycoin.org/index.php?mode=get&url=' + url;
+						url = apiProxy ? apiProxy + encodeURIComponent(url) : url;
 					}
 				}
 	
@@ -575,7 +575,7 @@ setInterval(function(){
 				if (window.location.protocol == 'https:') {	
 					var pattern = /^((https):\/\/)/;
 					if(!pattern.test(url)) {
-						url = 'https://api.qwertycoin.org/index.php?mode=get&url=' + url;
+						url = apiProxy ? apiProxy + encodeURIComponent(url) : url;
 					}
 				}
 				

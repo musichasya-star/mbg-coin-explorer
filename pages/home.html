@@ -32,7 +32,7 @@
 				<div class="col-sm-6 col-md-3">
 					<ul class="list-group" style="margin-bottom: 0px;">
 
-						<li class="list-group-item d-flex justify-content-between align-items-center" data-toggle="tooltip" data-placement="top" data-original-title="Total Qwertycoin supply in circulation."><i class="fa fa-money"></i> Supply: <span id="totalCoins" class="value"></span></li>
+						<li class="list-group-item d-flex justify-content-between align-items-center" data-toggle="tooltip" data-placement="top" data-original-title="Total MBG Coin supply in circulation."><i class="fa fa-money"></i> Supply: <span id="totalCoins" class="value"></span></li>
 						
 						<li class="list-group-item d-flex justify-content-between align-items-center" data-toggle="tooltip" data-placement="top" data-original-title="Percent of already emitted coins related to Initial supply before Tail emission."><i class="fa fa-university" aria-hidden="true"></i> Emission: <span id="emissionPercent" class="value"></span></li>
 
@@ -217,29 +217,20 @@ var block,
 	time_stamps = [],
 	Solvetimes = [],
 	diffChart,
-	refresh = true;
+	refresh = true,
+	lastRenderedHeight = null;
 
 currentPage = {
         destroy: function(){
             if (xhrGetBlocks) xhrGetBlocks.abort();
         },
-        init: function(){
-			$.when(
-				renderInitialBlocks()
-			).then(function() {
-				setTimeout(function(){
-					$.when(
-						displayDiffChart()
-					).then(function() {
-						setTimeout(function(){
-							refreshChart();
-						}, 100)
-					});
-				}, 500)
-			});
-        },
+        init: function(){},
         update: function(){
-			renderLastBlock();
+			var heightChanged = lastRenderedHeight !== lastStats.height;
+			if (heightChanged) {
+				lastRenderedHeight = lastStats.height;
+				renderLastBlock();
+			}
             updateText('networkHeight', addCommas(lastStats.height.toString()));
             updateText('networkTransactions', addCommas(lastStats.tx_count.toString()));
 			updateText('networkDifficulty', getReadableDifficultyString(lastStats.difficulty, 2).toString());
@@ -247,12 +238,13 @@ currentPage = {
 			$("time.timeago").timeago();
 			getPoolTransactions();
 			var currHeight = $('#blocks_rows').children().first().data('height');
-			if(refresh){
+			if(refresh && heightChanged){
 				$.when(
 					renderInitialBlocks()
 				).then(function() {
 					setTimeout(function(){
-						refreshChart();
+						if (diffChart) refreshChart();
+						else displayDiffChart();
 					}, 100)
 				});
 			}
@@ -294,7 +286,7 @@ $.ajax({
 			success: function(data){
 			block = data.result.block;
 				updateText('totalCoins', addCommas(getReadableCoins(block.alreadyGeneratedCoins,2)));
-				updateText('emissionPercent', (block.alreadyGeneratedCoins / 18446744073700000000 * 100).toFixed(4) + "%");
+				updateText('emissionPercent', (parseFloat(block.alreadyGeneratedCoins) / maximumSupplyAtomicUnits * 100).toFixed(4) + "%");
 				updateText('currentReward', addCommas(getReadableCoins(block.baseReward,4)));
 			}
 		});
@@ -475,7 +467,7 @@ $('#goto-height').keyup(function(e){
             '<td>' + block.tx_count + '</td>';
 
 		Difficulties.push(parseInt(block.difficulty));
-		Rewards.push(parseFloat(getReadableCoins(block.reward,2,false)));
+	Rewards.push(parseFloat(getReadableCoins(block.reward,8,false)));
 		Blocks.push(parseInt(block.height));
 		Txses.push(parseInt(block.tx_count));
 		Sizes.push(parseInt(block.cumul_size));
@@ -554,14 +546,15 @@ $('#goto-height').keyup(function(e){
 	}
 
 	function calcAvgReward(){
-		var sum = 0;
-		for (var i = 1; i<Rewards.length; i++) {
-			sum = sum + Rewards[i];
+		if (!Rewards.length) {
+			updateText('avgReward', getReadableCoins(0,4));
+			return;
 		}
-		updateText('avgReward', addCommas(getReadableCoins((sum/Rewards.length)*100000000,4)));
+		var sum = Rewards.reduce(function(total, reward) { return total + reward; }, 0);
+		updateText('avgReward', addCommas(getReadableCoins((sum/Rewards.length)*coinUnits,4)));
 	}
 	
-//  Qwertycoin MemPool Transactions
+// MBG Coin mempool transactions
 function getPoolTransactions(){
   var xhrGetPool = $.ajax({
 	url: api + '/json_rpc',
@@ -991,4 +984,4 @@ function getReadableTime(seconds){
 
 </script>
 
-<script src="https://explorer.qwertycoin.org/js/Chart.bundle.min.js"></script>
+<script src="js/Chart.bundle.min.js"></script>
